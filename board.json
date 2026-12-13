@@ -1,6 +1,6 @@
 {
   "schema": "clipdesk.board/1",
-  "generated_at": "2026-12-13T10:58:14.320Z",
+  "generated_at": "2026-12-13T14:32:54.246Z",
   "network_url": "https://voykellar-dev.github.io/clipdesk/",
   "honest_limits": [
     "Offers are proposals only until a human approves the clip.",
@@ -46,7 +46,7 @@
   "posted_last_7d": [
     {
       "p": "instagram",
-      "n": 4
+      "n": 2
     }
   ]
 }
