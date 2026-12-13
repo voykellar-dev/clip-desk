@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "clipdesk"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

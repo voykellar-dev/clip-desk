@@ -1,0 +1,68 @@
+{
+  "brand": "Clip Desk",
+  "networks": [
+    {
+      "name": "clipdesk",
+      "front_man": "clipdesk_assistant",
+      "hocon": "./clipdesk.network.json",
+      "description": "Live brand briefs Clip Network AU clips for: pay rules, posting activity, and clip offers that land in a real review queue.",
+      "tags": [
+        "agentified-website",
+        "creator-economy"
+      ],
+      "sample_queries": [
+        "What briefs are open for clip offers right now?",
+        "How much does the GTA 6 brief pay per 1000 views and what is the cap?",
+        "Which platforms do you post clips on and how many did you post this week?",
+        "I want to offer a GTA 6 clip from my channel @demo \u2014 register my offer with https://example.com/clip.mp4",
+        "What can your answers NOT prove?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "browser://mock",
+    "mock": true,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://deadline-desk-agent.pages.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only Deadline Desk after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "clipdesk",
+    "front_man": "clipdesk_assistant",
+    "available": false,
+    "reason": "Static bundle; MCP facade needs an application host."
+  },
+  "theme": {
+    "primary": "#0ea5a4"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "clipdesk",
+        "front_man": "clipdesk_assistant"
+      }
+    ]
+  },
+  "deployment": {
+    "mode": "static"
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_open_briefs",
+      "check_slot_availability",
+      "submit_clip_offer",
+      "get_offer_status"
+    ]
+  }
+}
